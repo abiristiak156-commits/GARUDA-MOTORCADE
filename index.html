@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GARUDA-MOTORCADE | VVIP Protection & Convoy C4I</title>
+<style>
+  body { background:#06080f; color:#e2e8f0; font-family:Consolas,monospace; padding:18px; margin:0; }
+  header { display:flex; justify-content:space-between; border-bottom:1px solid #b45309; padding-bottom:12px; margin-bottom:16px; flex-wrap:wrap; }
+  h1 { color:#fbbf24; font-size:1.38rem; margin:0; }
+  .grid { display:grid; grid-template-columns:1.3fr 1fr; gap:16px; }
+  @media(max-width:850px){ .grid{ grid-template-columns:1fr; } }
+  .card { background:#111625; border:1px solid #b45309; border-radius:8px; padding:14px; }
+  canvas { width:100%; height:340px; background:#04060c; border:1px solid #b45309; border-radius:6px; display:block; }
+  button { background:#d97706; color:#fff; border:none; padding:9px 13px; font-weight:bold; border-radius:5px; cursor:pointer; margin:10px 6px 0 0; font-size:0.82rem; }
+  button.red { background:#dc2626; }
+  .box { background:#090d18; border-left:4px solid #fbbf24; padding:9px; margin-bottom:9px; font-size:0.84rem; line-height:1.45; }
+</style>
+</head>
+<body>
+<header>
+  <div><h1>GARUDA-MOTORCADE // VVIP PROTECTION C4I</h1><small style="color:#fcd34d;">Active RCIED Jamming Dome, Dynamic Safe Route, Vehicle Cyber Firewall & Decoy OPSEC</small></div>
+  <div style="text-align:right;color:#38bdf8;font-size:0.85rem;"><strong>Istiak Abir & Nusrat Jahan Orin</strong><br><small style="color:#94a3b8;">Department of ICE, BAUET</small></div>
+</header>
+<div class="grid">
+  <div class="card">
+    <canvas id="vipCanvas" width="560" height="340"></canvas>
+    <button class="red" onclick="simVip('JAM')">Activate RCIED Dome & Reroute</button>
+    <button onclick="simVip('DECOY')">Deploy Decoy Convoys & CAN-Bus</button>
+  </div>
+  <div class="card">
+    <div class="box" id="m1"><strong>MODULE 1 (MOTORCADE RF DOME):</strong> 150m Active Jamming Bubble Armed</div>
+    <div class="box" id="m4" style="border-color:#34d399;"><strong>MODULE 4 (SAFE-ROUTE AI):</strong> Primary VVIP Corridor Monitored</div>
+    <div class="box" id="m10" style="border-color:#38bdf8;"><strong>MODULE 10 (CYBER-MOTORCADE):</strong> Vehicle CAN-Bus & GPS Verified</div>
+    <div class="box" id="m12" style="border-color:#a855f7;"><strong>MODULE 12 (DECOY-CONVOY NET):</strong> OPSEC Masking Protocol Standby</div>
+    <div class="box" id="m15" style="border-color:#f43f5e;"><strong>MODULE 15 (GARUDA-SSF C4I):</strong> Joint Close-Protection Center Online</div>
+  </div>
+</div>
+<script>
+const c = document.getElementById('vipCanvas'), ctx = c.getContext('2d');
+function drawVip(mode){
+  ctx.clearRect(0,0,560,340);
+  ctx.strokeStyle='#1e293b';
+  for(let i=0;i<560;i+=50){ ctx.beginPath(); ctx.moveTo(i,0); ctx.lineTo(i,340); ctx.stroke(); }
+  ctx.fillStyle='#38bdf8'; ctx.fillRect(45,260,20,20); ctx.fillText('VVIP RESIDENCE',30,295);
+  ctx.fillStyle='#34d399'; ctx.fillRect(480,55,20,20); ctx.fillText('STATE VENUE',455,45);
+
+  if(mode==='JAM'){
+    ctx.fillStyle='rgba(251,191,36,0.18)'; ctx.beginPath(); ctx.arc(240,180,55,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle='#fbbf24'; ctx.beginPath(); ctx.arc(240,180,9,0,Math.PI*2); ctx.fill();
+    ctx.fillText('VVIP CONVOY + 150m RF DOME',165,115);
+    ctx.fillStyle='#ef4444'; ctx.beginPath(); ctx.arc(290,140,7,0,Math.PI*2); ctx.fill();
+    ctx.fillText('BLOCKADE AVOIDED',295,135);
+    ctx.strokeStyle='#34d399'; ctx.lineWidth=2.5;
+    ctx.beginPath(); ctx.moveTo(55,270); ctx.lineTo(240,180); ctx.lineTo(370,220); ctx.lineTo(490,65); ctx.stroke();
+  } else if(mode==='DECOY'){
+    [[180,100,'DECOY CONVOY-A'],[260,170,'VVIP MOTORCADE (MASKED)'],[320,250,'DECOY CONVOY-B']].forEach(([x,y,lbl])=>{
+      ctx.fillStyle='#a855f7'; ctx.beginPath(); ctx.arc(x,y,8,0,Math.PI*2); ctx.fill();
+      ctx.fillText(lbl,x-45,y-12);
+    });
+  }
+}
+function simVip(mode){
+  drawVip(mode);
+  if(mode==='JAM'){
+    document.getElementById('m1').innerHTML = `<strong>MODULE 1 (RF DOME):</strong> <span style="color:#fbbf24;">433 MHz RCIED Jammed!</span> 150m bubble intact`;
+    document.getElementById('m4').innerHTML = `<strong>MODULE 4 (SAFE-ROUTE AI):</strong> Roadblock bypassed -> Rerouted via <strong>Corridor-Bravo</strong>`;
+  } else {
+    document.getElementById('m12').innerHTML = `<strong>MODULE 12 (DECOY-CONVOY):</strong> <span style="color:#c084fc;">3 Synchronized Convoys!</span> VVIP telemetry masked`;
+    document.getElementById('m10').innerHTML = `<strong>MODULE 10 (CAN-BUS SHIELD):</strong> Zero GPS spoofing or ECU intrusion`;
+    document.getElementById('m15').innerHTML = `<strong>MODULE 15 (GARUDA-SSF C4I):</strong> All close-protection units synced`;
+  }
+}
+drawVip(null);
+</script>
+</body>
+</html>
